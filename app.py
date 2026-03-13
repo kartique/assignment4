@@ -13,7 +13,7 @@ app = Flask(__name__)
 # flask home page
 @app.route('/')
 def home():
-    return '<h1 style="text-align:center;">Welcome to the Flask API</h1>', 200
+    return render_template('form.html')
 
 # post data to check print in console
 @app.route('/api', methods=['POST'])
