@@ -1,6 +1,7 @@
 from flask import Flask, request, jsonify, render_template, redirect, url_for
 import json
 import os
+from pymongo import MongoClient
 from pymongo.errors import PyMongoError
 from dotenv import load_dotenv
 
@@ -10,17 +11,42 @@ DATA_FILE = os.path.join(os.path.dirname(__file__), 'data.json')
 
 app = Flask(__name__)
 
+# MongoDB connection setup
+MONGO_URI = os.getenv('MONGO_URI')
+client = MongoClient(MONGO_URI)
+db = client['tutedude_db']
+collection = db['submissions']
+
 # flask home page
 @app.route('/')
 def home():
     return render_template('form.html')
 
-# post data to check print in console
-@app.route('/api', methods=['POST'])
-def receive_data():
-    data = request.get_json()
-    print(data)
-    return jsonify({"message": "Data received successfully", "received_data": data}), 200
+# accepting name and description frontend and store in the mongodb submissions table
+@app.route('/submit_todo_item', methods=['POST'])
+def submit_todo_item():
+    name = request.form.get('name')
+    description = request.form.get('description')
+
+    if not name or not description:
+        return render_template('form.html', error="Both name and description are required."), 400
+
+    todo_item = {
+        "name": name,
+        "description": description
+    }
+
+    try:
+        collection.insert_one(todo_item)
+        return redirect(url_for('success'))
+    except PyMongoError as e:
+        return render_template('form.html', error="Database error:" + str(e)), 500
+    except Exception as e:
+        return render_template('form.html', error='An unexpected error occurred: ' + str(e)), 500
+
+@app.route('/success')
+def success():
+    return '<h1 style="text-align:center;">Todo item submitted successfully!</h1>', 200
 
 #creating get data from local json file
 @app.route('/api', methods=['GET'])

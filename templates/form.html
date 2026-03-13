@@ -20,10 +20,20 @@
         </div>
         {% endif %}
 
-        <form action="{{ url_for('submittodoitem') }}" method="POST" class="space-y-4">
+        <form action="{{ url_for('submit_todo_item') }}" method="POST" class="space-y-4">
             <div>
                 <label for="name" class="block text-gray-700 text-sm font-bold mb-2">Item ID:</label>
                 <input type="text" id="itemId" name="itemId"
+                    class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+            </div>
+            <div>
+                <label for="name" class="block text-gray-700 text-sm font-bold mb-2">Item UUID:</label>
+                <input type="text" id="itemUuid" name="itemUuid"
+                    class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+            </div>
+            <div>
+                <label for="name" class="block text-gray-700 text-sm font-bold mb-2">Item Hash:</label>
+                <input type="text" id="itemHash" name="itemHash"
                     class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
             </div>
             <div>
